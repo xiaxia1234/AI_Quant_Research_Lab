@@ -8,13 +8,13 @@
 
 核查起点本地及远程 main：6448e68c40014d70b81d5e7619bee3eefe4a092d；工作区干净。Git根为 C:/Users/Administrator/Documents/AI_Quant_Research_Lab；HTTPS origin 指向 xiaxia1234/AI_Quant_Research_Lab，独立根提交85d81494c48a2bab6f44c75fc93cb18411d06dc9，无旧仓库历史父链。
 
-Run #5： https://github.com/xiaxia1234/AI_Quant_Research_Lab/actions/runs/46387211435 。本轮重新读取原始 jobs，3.11/3.12/3.13/3.14所有依赖安装、Ruff、pytest、构建、pip-audit和敏感文件扫描步骤均success。仅包导入测试，不证明业务实现；本轮安全修复需要新CI验证，不借用Run #5覆盖新代码。
+Run #5： https://github.com/xiaxia1234/AI_Quant_Research_Lab/actions/runs/46387211435 。本轮重新读取原始 jobs，3.11/3.12/3.13/3.14所有依赖安装、Ruff、pytest、构建、pip-audit和敏感文件扫描步骤均success。仅包导入测试，不证明业务实现；本轮安全修复本地回归通过，因GitHub网络故障仍需新CI验证，不借用Run #5覆盖新代码。
 
 ## 正式 M0 授权逐项核查
 
 | 授权项 | 结论 | 证据/偏差 |
 |---|---|---|
-| M0-01 独立目录/结构/README/gitignore | 基础结构通过，基础配置示例不足 | pyproject/src/tests/ci/docs俱在；V2配置示例与运行文档列本轮补齐任务；不将旧归档.env示例算作V2配置 |
+| M0-01 独立目录/结构/README/gitignore | 基础结构通过，配置示例已补 | pyproject/src/tests/ci/docs俱在；configs/example.json与G1离线运行手册本轮已补；不将旧归档.env示例算作V2配置 |
 | M0-02 Git初始化/HTTPS/main/首推 | 通过 | 根目录及origin核验，Git/GCM实测首推成功，本地远程main一致；未重制旧历史 |
 | M0-03 盘点/复制/哈希 | 本轮补证后有条件通过 | 41旧条目+3 handover+31 Downloads历史文件=75；源/副本哈希全匹配；完整G0 ZIP缺失如实保留，未宣称全机器资料全覆盖 |
 | M0-04 CI/构建/测试/依赖审计 | 基础CI通过，安全漏检本轮修复待新CI | Run #5实际成功；UTF8路径扫描及manifest覆盖追加回归；测试尚不含业务 |

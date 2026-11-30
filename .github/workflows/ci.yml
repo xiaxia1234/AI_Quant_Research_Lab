@@ -29,5 +29,6 @@ jobs:
       - run: python ci/verify_migration.py
       - run: pytest
       - run: python -m build
+      - run: python ci/check_wheel.py
       - run: pip-audit --skip-editable
       - run: python ci/check_sensitive_files.py
