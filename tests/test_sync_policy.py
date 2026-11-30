@@ -23,6 +23,8 @@ class SyncPolicyTests(unittest.TestCase):
                 return "codex/module"
             if args == ("rev-parse", "main"):
                 return "base"
+            if args[:2] == ("rev-parse", "--verify"):
+                raise RuntimeError("no tracking branch")
             if args == ("remote", "get-url", "origin"):
                 return SYNC.EXPECTED_ORIGIN
             if args[0] == "rev-list":
@@ -70,3 +72,19 @@ class SyncPolicyTests(unittest.TestCase):
         result = SYNC.synchronize(runner=runner)
         self.assertEqual(result["state"], "local_inventory_only")
         self.assertFalse(any(call[0] in {"push", "ls-remote"} for call in calls))
+
+    def test_inventory_prefers_last_known_branch_to_avoid_recounting_uploaded_history(self):
+        fallback, calls = self.runner()
+
+        def runner(*args):
+            if args[:2] == ("rev-parse", "--verify"):
+                return "known-uploaded"
+            if args[0] == "rev-list":
+                self.assertEqual(args[-1], "known-uploaded..head")
+                return "new-module"
+            return fallback(*args)
+
+        result = SYNC.synchronize(runner=runner)
+        self.assertEqual(result["unconfirmed_commits"], ["new-module"])
+        self.assertIn("not fresh", result["comparison_base"])
+        self.assertFalse(any(call[0] == "ls-remote" for call in calls))

@@ -20,7 +20,7 @@ def main() -> None:
     wheel = wheels[0]
     with ZipFile(wheel) as archive:
         files = archive.namelist()
-        if "aql/__main__.py" not in files or "aql/contracts.py" not in files:
+        if not {"aql/__main__.py", "aql/contracts.py", "aql/revisions.py"}.issubset(files):
             raise ValueError("wheel missing runnable modules")
         if any(name.startswith(("docs/", ".env", ".git/")) for name in files):
             raise ValueError("wheel contains non-runtime archive/configuration material")

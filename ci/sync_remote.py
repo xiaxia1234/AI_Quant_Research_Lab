@@ -44,6 +44,12 @@ def synchronize(*, attempt: bool = False, runner=git) -> dict:
         raise ValueError("detached HEAD cannot be synchronized")
     if runner("remote", "get-url", "origin") != EXPECTED_ORIGIN:
         raise ValueError("origin does not match authorized private repository")
+    try:
+        inventory_base = runner("rev-parse", "--verify", f"refs/remotes/origin/{branch}")
+        inventory_label = "local remote-tracking branch (not fresh remote evidence)"
+    except RuntimeError:
+        inventory_base = local_main
+        inventory_label = "local main (not fresh remote evidence)"
     result = {
         "observed_at": datetime.now(UTC).isoformat(),
         "branch": branch,
@@ -51,8 +57,8 @@ def synchronize(*, attempt: bool = False, runner=git) -> dict:
         "development_continues": True,
         "push_attempts": 0,
         "ci": "not_checked",
-        "comparison_base": "local main (not fresh remote evidence)",
-        "unconfirmed_commits": runner("rev-list", "--reverse", f"{local_main}..{head}").split(),
+        "comparison_base": inventory_label,
+        "unconfirmed_commits": runner("rev-list", "--reverse", f"{inventory_base}..{head}").split(),
         "state": "local_inventory_only",
     }
     if not attempt:
