@@ -25,6 +25,8 @@ class SyncPolicyTests(unittest.TestCase):
                 return "base"
             if args[:2] == ("rev-parse", "--verify"):
                 raise RuntimeError("no tracking branch")
+            if args == ("remote", "get-url", "--push", "--all", "origin"):
+                return SYNC.EXPECTED_ORIGIN
             if args == ("remote", "get-url", "origin"):
                 return SYNC.EXPECTED_ORIGIN
             if args[0] == "rev-list":
@@ -88,3 +90,54 @@ class SyncPolicyTests(unittest.TestCase):
         self.assertEqual(result["unconfirmed_commits"], ["new-module"])
         self.assertIn("not fresh", result["comparison_base"])
         self.assertFalse(any(call[0] == "ls-remote" for call in calls))
+
+    def test_unauthorized_or_multiple_push_urls_are_rejected_before_network(self):
+        for urls in ("https://example.invalid/other.git", SYNC.EXPECTED_ORIGIN + "\nother"):
+            with self.subTest(urls=urls):
+                fallback, calls = self.runner()
+
+                def runner(*args):
+                    if args == ("remote", "get-url", "--push", "--all", "origin"):
+                        return urls
+                    return fallback(*args)
+
+                result = SYNC.synchronize(attempt=True, runner=runner)
+                self.assertEqual(result["state"], "sync_policy_rejected")
+                self.assertTrue(result["development_continues"])
+                self.assertFalse(any(call[0] in {"push", "ls-remote"} for call in calls))
+
+    def test_push_failure_attempted_once_keeps_queue(self):
+        fallback, calls = self.runner()
+        pushes = []
+
+        def runner(*args):
+            if args[0] == "push":
+                pushes.append(args)
+                raise RuntimeError("simulated push connection reset")
+            return fallback(*args)
+
+        result = SYNC.synchronize(attempt=True, runner=runner)
+        self.assertEqual(len(pushes), 1)
+        self.assertEqual(pushes[0][-1], "head:refs/heads/codex/module")
+        self.assertEqual(result["unconfirmed_commits"], ["old-module", "new-module"])
+        self.assertIn("reset", result["error"])
+        self.assertTrue(result["development_continues"])
+
+    def test_successful_push_without_verification_is_not_reported_synced(self):
+        fallback, calls = self.runner()
+
+        def runner(*args):
+            if args[0] == "ls-remote" and "--heads" not in args:
+                return "another-sha refs/heads/codex/module"
+            return fallback(*args)
+
+        result = SYNC.synchronize(attempt=True, runner=runner)
+        self.assertIn("verification_incomplete", result["state"])
+        self.assertEqual(sum(call[0] == "push" for call in calls), 1)
+        self.assertTrue(result["unconfirmed_commits"])
+
+    def test_already_synced_never_pushes(self):
+        runner, calls = self.runner(listing="base refs/heads/main\nhead refs/heads/codex/module")
+        result = SYNC.synchronize(attempt=True, runner=runner)
+        self.assertEqual(result["state"], "already_synced")
+        self.assertFalse(any(call[0] == "push" for call in calls))

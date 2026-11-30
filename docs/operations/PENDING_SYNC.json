@@ -1,12 +1,12 @@
 {
-  "observed_at": "2026-11-30T09:46:58.264710+00:00",
-  "local_head_at_observation": "e6403166b99bd9c1a3851c7dfb89507847b1b23b",
-  "remote_branch_at_observation": "e6403166b99bd9c1a3851c7dfb89507847b1b23b",
+  "observed_at": "2026-11-30T09:51:03.218475+00:00",
+  "local_head_at_observation": "4a7379b8aaa16c13b264c857e6eef4a3e358742e",
+  "remote_branch_at_observation": "4a7379b8aaa16c13b264c857e6eef4a3e358742e",
   "remote_main_at_observation": "6448e68c40014d70b81d5e7619bee3eefe4a092d",
   "pending_count_at_observation": 0,
   "main_review_pending": true,
-  "ci_run": 46393807106,
+  "ci_run": 46394444639,
   "ci_conclusion": "success",
-  "next_module_changes": "G1 revision and sync inventory tests not yet committed at observation",
-  "live_status_command": "python ci/sync_remote.py; --attempt once per completed module"
+  "next_changes": "sync push-url safety hardening not committed at this observation",
+  "live_status": "artifacts/operations/sync-events.jsonl and git refs; never infer fresh state from this dated snapshot"
 }

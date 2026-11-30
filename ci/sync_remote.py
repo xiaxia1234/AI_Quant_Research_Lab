@@ -64,6 +64,10 @@ def synchronize(*, attempt: bool = False, runner=git) -> dict:
     if not attempt:
         return result
     try:
+        push_urls = runner("remote", "get-url", "--push", "--all", "origin").splitlines()
+        if push_urls != [EXPECTED_ORIGIN]:
+            result.update(state="sync_policy_rejected", error="unauthorized or multiple push URLs")
+            return result
         listing = runner(
             "ls-remote", "--heads", "origin", "refs/heads/main", f"refs/heads/{branch}"
         )
@@ -88,7 +92,7 @@ def synchronize(*, attempt: bool = False, runner=git) -> dict:
             result["state"] = "already_synced"
         else:
             result["push_attempts"] = 1
-            result["push_output"] = runner("push", "origin", f"HEAD:refs/heads/{branch}")
+            result["push_output"] = runner("push", "origin", f"{head}:refs/heads/{branch}")
             verify = runner("ls-remote", "origin", f"refs/heads/{branch}")
             verified = verify.split()[0] if verify else None
             if verified != head:
