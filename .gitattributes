@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+# Preserve provenance archives byte-for-byte; keep authored text normalized.
+docs/migration/sources/** -text
+docs/migration/handovers/** -text
+docs/migration/MIGRATION_MANIFEST.csv text eol=lf
+docs/migration/sources/** -text -eol
+docs/migration/handovers/** -text -eol

@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aql"
+version = "0.0.0"
+description = "AI Quant Research Lab G0 project scaffold"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["aql", "aql.*"]
+namespaces = false
