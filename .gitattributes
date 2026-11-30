@@ -7,3 +7,5 @@ docs/migration/handovers/** -text
 docs/migration/MIGRATION_MANIFEST.csv text eol=lf
 docs/migration/sources/** -text -eol
 docs/migration/handovers/** -text -eol
+
+docs/governance/authorizations/** -text -eol
