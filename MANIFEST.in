@@ -1,4 +1,4 @@
 include README.md pyproject.toml
 recursive-include ci *.py
-recursive-include tests *.py *.csv
+recursive-include tests *.py *.csv *.jsonl
 recursive-include configs *.json

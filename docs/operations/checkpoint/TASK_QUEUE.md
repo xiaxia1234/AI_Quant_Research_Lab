@@ -11,3 +11,5 @@
 最新规则：上传失败不阻断本地任务。B已开始G1独立修订版本存储，B2并行制定/复核revision时态语义；A管理兼容性检查和一次同步尝试。
 
 本轮已完成G1修订版本/observed祖先知情门控，研究反例修复，累计同步机制与push地址加固，已push并CI通过。下一本地模块：revision API接入离线CLI/管道，完整配置与异常集成；随后公共数据/真实质量及G2因果聚合。普通push失败仍只入同步队列，不阻断这些任务。
+
+AQL-DEV-NEXT-001恢复后：原Agent额度已在用户手动继续后用同一Agent及原工具实测恢复，无切换/绕过。P0已完成strictJSON配置/稳定对外异常、revisionJSONL管道/CLI，A当前60 tests59子测通过；公共无密钥适配正在原worker范围实现，不能借原GET消息提前宣称模块交付。下一步公共fetch→CSV→既有import/query真实演示、B2复核、构建/CI/模块commit。P0达到后按新G0–G8路线继续P1。
