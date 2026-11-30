@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-11-30T12:49:41.407642+00:00",
+  "trigger": "B, B2 and public_data_engine reported usage limit",
+  "manual_resume": "user: 继续",
+  "head": "237ef45d94cc3381e4da25d2e6a0c28bda6d27a0",
+  "branch": "codex/m0-final-review",
+  "partial_files_present": [
+    "src/aql/__main__.py",
+    "src/aql/configuration.py",
+    "src/aql/errors.py",
+    "src/aql/pipeline.py",
+    "tests/g1/test_configuration.py",
+    "tests/g1/test_revision_cli.py",
+    "docs/governance/AQL-DEV-NEXT-001.md",
+    "docs/research/AQL_DEV_NEXT_001_RESEARCH_REVIEW.md"
+  ],
+  "public_data_file_present": false,
+  "resume_probe": {
+    "B": "responsive; original read tool succeeded",
+    "B2": "responsive; original read tool succeeded",
+    "public_data_engine": "responsive; original read tool succeeded"
+  },
+  "development_resumed": true,
+  "note": "Only recovery inspection executed since manual continue; no account/agent/model switch.",
+  "recovered_at": "2026-11-30T12:52:07.767096+00:00"
+}

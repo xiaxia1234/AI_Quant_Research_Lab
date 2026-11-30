@@ -1,0 +1,20 @@
+{
+  "observed_at": "2026-11-30T09:51:03.218475+00:00",
+  "branch": "codex/m0-final-review",
+  "head": "4a7379b8aaa16c13b264c857e6eef4a3e358742e",
+  "development_continues": true,
+  "push_attempts": 1,
+  "ci": {
+    "run_id": 46394444639,
+    "head_sha": "4a7379b8aaa16c13b264c857e6eef4a3e358742e",
+    "conclusion": "success"
+  },
+  "comparison_base": "e6403166b99bd9c1a3851c7dfb89507847b1b23b",
+  "unconfirmed_commits": [],
+  "state": "pushed_and_verified",
+  "remote_main": "6448e68c40014d70b81d5e7619bee3eefe4a092d",
+  "remote_branch": "4a7379b8aaa16c13b264c857e6eef4a3e358742e",
+  "push_output": "",
+  "main_equals_head": false,
+  "main_review_pending": true
+}

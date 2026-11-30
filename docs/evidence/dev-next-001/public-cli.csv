@@ -1,0 +1,4 @@
+symbol,venue,timeframe_seconds,event_time,available_at,open,high,low,close,volume,source,volume_unit,ingested_at,record_created_at,closed,schema_version
+BTCUSDT,BINANCE_USDM,60,2026-01-01T00:00:00+00:00,2026-11-30T12:57:10.519462+00:00,87608.30,87614.90,87600.00,87614.90,186.012,binance_fapi_public_rest,base,2026-11-30T12:57:10.519462+00:00,,true,1.0
+BTCUSDT,BINANCE_USDM,60,2026-01-01T00:01:00+00:00,2026-11-30T12:57:10.519462+00:00,87614.80,87658.00,87614.80,87658.00,34.540,binance_fapi_public_rest,base,2026-11-30T12:57:10.519462+00:00,,true,1.0
+BTCUSDT,BINANCE_USDM,60,2026-01-01T00:02:00+00:00,2026-11-30T12:57:10.519462+00:00,87658.00,87658.00,87643.00,87650.10,16.334,binance_fapi_public_rest,base,2026-11-30T12:57:10.519462+00:00,,true,1.0

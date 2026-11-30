@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-11-30T09:34:58.280213+00:00",
+  "source_commit": "c3c22258b94e6c1f8ded6a49ba951636bb54d681",
+  "branch": "codex/m0-final-review",
+  "tests": "31 passed, 25 subtests passed",
+  "ruff": "passed",
+  "build": "sdist and wheel passed",
+  "offline_installed_wheel": "passed; synthetic fixture eligible=2",
+  "migration": "75 source/copy pairs SHA-256 verified",
+  "latest_successful_remote_ci": {
+    "run_id": 46387211435,
+    "sha": "6448e68c40014d70b81d5e7619bee3eefe4a092d",
+    "covers_this_source": false
+  },
+  "remote_workflow": "paused after initial push and one retry both connection reset",
+  "g1_complete": false,
+  "product_complete": false
+}

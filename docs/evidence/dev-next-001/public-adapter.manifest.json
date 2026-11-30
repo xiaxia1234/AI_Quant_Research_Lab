@@ -1,0 +1,16 @@
+{
+  "data_kind": "real_public_USDM_history_observed_now",
+  "source_url": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999",
+  "raw_sha256": "5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+  "csv_sha256": "a1b7f23198f8aad1bcd6c3f06ebb355902b22ed453ca8fa1de5e7478cd92768c",
+  "request_started_at": "2026-11-30T12:57:08.288277+00:00",
+  "received_at": "2026-11-30T12:57:08.605815+00:00",
+  "snapshot_cutoff": "2026-11-30T12:57:08.288277+00:00",
+  "availability_basis": "download_observed_no_historical_publication_proof",
+  "closure_basis": "request_start_conservative_not_server_close_confirmation",
+  "historical_publication_time": "unknown",
+  "count": 3,
+  "issues": [],
+  "raw_and_csv_from_same_batch": true,
+  "record_created_at_in_bars": null
+}

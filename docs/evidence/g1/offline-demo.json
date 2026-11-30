@@ -1,0 +1,137 @@
+{
+  "executed_at": "2026-11-30T09:29:17.913307+00:00",
+  "data_kind": "synthetic engineering fixture",
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-m",
+        "aql",
+        "import",
+        "--csv",
+        "tests/g1/fixtures/synthetic_bars.csv",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:03:00Z"
+      ],
+      "exit": 0,
+      "output": {
+        "accepted": 2,
+        "dataset_sha256": "4367b32a76abe3891d0a23b193343b3205b3b13f98324f27f0b2579100a679b0",
+        "eligible": 2,
+        "filtered_out": 0,
+        "inserted": 2,
+        "issues": [],
+        "knowledge": "observed",
+        "rows": 2,
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "aql",
+        "import",
+        "--csv",
+        "tests/g1/fixtures/synthetic_bars.csv",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:03:00Z"
+      ],
+      "exit": 0,
+      "output": {
+        "accepted": 2,
+        "dataset_sha256": "4367b32a76abe3891d0a23b193343b3205b3b13f98324f27f0b2579100a679b0",
+        "eligible": 2,
+        "filtered_out": 0,
+        "inserted": 0,
+        "issues": [],
+        "knowledge": "observed",
+        "rows": 2,
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "aql",
+        "query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:01:00Z"
+      ],
+      "exit": 0,
+      "output": {
+        "as_of": "2026-01-01T00:01:00+00:00",
+        "bars": [],
+        "knowledge": "observed",
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "aql",
+        "query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:03:00Z"
+      ],
+      "exit": 0,
+      "output": {
+        "as_of": "2026-01-01T00:03:00+00:00",
+        "bars": [
+          {
+            "available_at": "2026-01-01T00:01:05+00:00",
+            "close": "11",
+            "closed": true,
+            "event_time": "2026-01-01T00:00:00+00:00",
+            "high": "12",
+            "ingested_at": "2026-01-01T00:01:06+00:00",
+            "low": "9",
+            "open": "10",
+            "record_created_at": null,
+            "schema_version": "1.0",
+            "source": "synthetic_fixture",
+            "symbol": "SYNTH",
+            "timeframe_seconds": 60,
+            "venue": "synthetic",
+            "volume": "2",
+            "volume_unit": "base"
+          },
+          {
+            "available_at": "2026-01-01T00:02:05+00:00",
+            "close": "12",
+            "closed": true,
+            "event_time": "2026-01-01T00:01:00+00:00",
+            "high": "13",
+            "ingested_at": "2026-01-01T00:02:06+00:00",
+            "low": "10",
+            "open": "11",
+            "record_created_at": null,
+            "schema_version": "1.0",
+            "source": "synthetic_fixture",
+            "symbol": "SYNTH",
+            "timeframe_seconds": 60,
+            "venue": "synthetic",
+            "volume": "3",
+            "volume_unit": "base"
+          }
+        ],
+        "knowledge": "observed",
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    }
+  ]
+}

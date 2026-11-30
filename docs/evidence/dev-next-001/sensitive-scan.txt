@@ -1,0 +1,1 @@
+Sensitive-file heuristic scan passed; binary/ignored files are outside its scope.

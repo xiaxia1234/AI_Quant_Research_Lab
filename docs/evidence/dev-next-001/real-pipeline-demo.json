@@ -1,0 +1,436 @@
+{
+  "executed_at": "2026-11-30T12:57:10.011172+00:00",
+  "data_kind": "real_public_sample",
+  "revision_number_semantics": "local initial observations, not certified exchange revision numbers",
+  "commands": [
+    {
+      "command": [
+        "--config",
+        "configs/example.json",
+        "validate",
+        "--csv",
+        "C:\\Users\\Administrator\\Documents\\AI_Quant_Research_Lab\\docs\\evidence\\dev-next-001\\public-adapter.csv",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "accepted": 3,
+        "dataset_sha256": "a1b7f23198f8aad1bcd6c3f06ebb355902b22ed453ca8fa1de5e7478cd92768c",
+        "eligible": 3,
+        "filtered_out": 0,
+        "issues": [],
+        "knowledge": "observed",
+        "rows": 3,
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "import",
+        "--csv",
+        "C:\\Users\\Administrator\\Documents\\AI_Quant_Research_Lab\\docs\\evidence\\dev-next-001\\public-adapter.csv",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "accepted": 3,
+        "dataset_sha256": "a1b7f23198f8aad1bcd6c3f06ebb355902b22ed453ca8fa1de5e7478cd92768c",
+        "eligible": 3,
+        "filtered_out": 0,
+        "inserted": 3,
+        "issues": [],
+        "knowledge": "observed",
+        "rows": 3,
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-11-30T12:57:08.608274+00:00",
+        "bars": [
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "close": "87614.90",
+            "closed": true,
+            "event_time": "2026-01-01T00:00:00+00:00",
+            "high": "87614.90",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "low": "87600.00",
+            "open": "87608.30",
+            "record_created_at": null,
+            "schema_version": "1.0",
+            "source": "binance_fapi_public_rest",
+            "symbol": "BTCUSDT",
+            "timeframe_seconds": 60,
+            "venue": "BINANCE_USDM",
+            "volume": "186.012",
+            "volume_unit": "base"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "close": "87658.00",
+            "closed": true,
+            "event_time": "2026-01-01T00:01:00+00:00",
+            "high": "87658.00",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "low": "87614.80",
+            "open": "87614.80",
+            "record_created_at": null,
+            "schema_version": "1.0",
+            "source": "binance_fapi_public_rest",
+            "symbol": "BTCUSDT",
+            "timeframe_seconds": 60,
+            "venue": "BINANCE_USDM",
+            "volume": "34.540",
+            "volume_unit": "base"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "close": "87650.10",
+            "closed": true,
+            "event_time": "2026-01-01T00:02:00+00:00",
+            "high": "87658.00",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "low": "87643.00",
+            "open": "87658.00",
+            "record_created_at": null,
+            "schema_version": "1.0",
+            "source": "binance_fapi_public_rest",
+            "symbol": "BTCUSDT",
+            "timeframe_seconds": 60,
+            "venue": "BINANCE_USDM",
+            "volume": "16.334",
+            "volume_unit": "base"
+          }
+        ],
+        "knowledge": "observed",
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:05:00Z"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-01-01T00:05:00+00:00",
+        "bars": [],
+        "knowledge": "observed",
+        "source_replay_assumption": false,
+        "status": "ok"
+      }
+    },
+    {
+      "command": [
+        "revision-import",
+        "--jsonl",
+        "C:\\Users\\Administrator\\Documents\\AI_Quant_Research_Lab\\docs\\evidence\\dev-next-001\\public-observations.jsonl",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-11-30T12:57:08.608274+00:00",
+        "cutoff": "2026-11-30T12:57:08.608274+00:00",
+        "dataset_sha256": "a9b357c0f13b94cec36b9a89f6fecf1fe68327f1b767a359585645b5480e5e8a",
+        "future_count": 0,
+        "import_policy": "retain_all_validated_revisions",
+        "inserted": 3,
+        "knowledge": "observed",
+        "rows": 3,
+        "schema_version": "1.0",
+        "source_replay_assumption": false,
+        "status": "ok",
+        "stored_count": 3,
+        "visible_count": 3
+      }
+    },
+    {
+      "command": [
+        "revision-import",
+        "--jsonl",
+        "C:\\Users\\Administrator\\Documents\\AI_Quant_Research_Lab\\docs\\evidence\\dev-next-001\\public-observations.jsonl",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-11-30T12:57:08.608274+00:00",
+        "cutoff": "2026-11-30T12:57:08.608274+00:00",
+        "dataset_sha256": "a9b357c0f13b94cec36b9a89f6fecf1fe68327f1b767a359585645b5480e5e8a",
+        "future_count": 0,
+        "import_policy": "retain_all_validated_revisions",
+        "inserted": 0,
+        "knowledge": "observed",
+        "rows": 3,
+        "schema_version": "1.0",
+        "source_replay_assumption": false,
+        "status": "ok",
+        "stored_count": 3,
+        "visible_count": 3
+      }
+    },
+    {
+      "command": [
+        "revision-query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-11-30T12:57:08.608274+00:00"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-11-30T12:57:08.608274+00:00",
+        "count": 3,
+        "cutoff": "2026-11-30T12:57:08.608274+00:00",
+        "knowledge": "observed",
+        "revisions": [
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87614.90",
+              "closed": true,
+              "event_time": "2026-01-01T00:00:00+00:00",
+              "high": "87614.90",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87600.00",
+              "open": "87608.30",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "186.012",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": true,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "116d87a8-638b-5f02-b902-e32f8d413a30"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87658.00",
+              "closed": true,
+              "event_time": "2026-01-01T00:01:00+00:00",
+              "high": "87658.00",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87614.80",
+              "open": "87614.80",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "34.540",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": true,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "c5203536-bb3b-5193-b3e1-a8896e1d70fc"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87650.10",
+              "closed": true,
+              "event_time": "2026-01-01T00:02:00+00:00",
+              "high": "87658.00",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87643.00",
+              "open": "87658.00",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "16.334",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": true,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "06ed7b9f-e288-5b40-8849-c4164553a5e1"
+          }
+        ],
+        "schema_version": "1.0",
+        "source_replay_assumption": false,
+        "status": "ok",
+        "view": "latest_visible_asof"
+      }
+    },
+    {
+      "command": [
+        "revision-query",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:05:00Z"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-01-01T00:05:00+00:00",
+        "count": 0,
+        "cutoff": "2026-01-01T00:05:00+00:00",
+        "knowledge": "observed",
+        "revisions": [],
+        "schema_version": "1.0",
+        "source_replay_assumption": false,
+        "status": "ok",
+        "view": "latest_visible_asof"
+      }
+    },
+    {
+      "command": [
+        "revision-history",
+        "--db",
+        "<TEMP_DB>",
+        "--as-of",
+        "2026-01-01T00:05:00Z"
+      ],
+      "exit": 0,
+      "result": {
+        "as_of": "2026-01-01T00:05:00+00:00",
+        "count": 3,
+        "cutoff": "2026-01-01T00:05:00+00:00",
+        "knowledge": "observed",
+        "revisions": [
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87614.90",
+              "closed": true,
+              "event_time": "2026-01-01T00:00:00+00:00",
+              "high": "87614.90",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87600.00",
+              "open": "87608.30",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "186.012",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": false,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "116d87a8-638b-5f02-b902-e32f8d413a30"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87658.00",
+              "closed": true,
+              "event_time": "2026-01-01T00:01:00+00:00",
+              "high": "87658.00",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87614.80",
+              "open": "87614.80",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "34.540",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": false,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "c5203536-bb3b-5193-b3e1-a8896e1d70fc"
+          },
+          {
+            "available_at": "2026-11-30T12:57:08.605815+00:00",
+            "bar": {
+              "available_at": "2026-11-30T12:57:08.605815+00:00",
+              "close": "87650.10",
+              "closed": true,
+              "event_time": "2026-01-01T00:02:00+00:00",
+              "high": "87658.00",
+              "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+              "low": "87643.00",
+              "open": "87658.00",
+              "record_created_at": null,
+              "schema_version": "1.0",
+              "source": "binance_fapi_public_rest",
+              "symbol": "BTCUSDT",
+              "timeframe_seconds": 60,
+              "venue": "BINANCE_USDM",
+              "volume": "16.334",
+              "volume_unit": "base"
+            },
+            "evidence_kind": "source_record",
+            "ingested_at": "2026-11-30T12:57:08.605815+00:00",
+            "parent_version_id": null,
+            "revision_number": 1,
+            "schema_version": "1.0",
+            "selected_as_of": false,
+            "source_ref": "https://fapi.binance.com/fapi/v1/klines?symbol=BTCUSDT&interval=1m&limit=3&startTime=1767225600000&endTime=1767225899999#raw_sha256=5c2633e1af56673c54b0b4ed79c2c7aa7b388d8866dc75f716e01bf6b5017d3d",
+            "version_id": "06ed7b9f-e288-5b40-8849-c4164553a5e1"
+          }
+        ],
+        "schema_version": "1.0",
+        "source_replay_assumption": false,
+        "status": "ok",
+        "view": "full_audit_not_asof"
+      }
+    }
+  ]
+}

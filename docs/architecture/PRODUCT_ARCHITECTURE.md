@@ -17,3 +17,9 @@ Elliott analysis is an independent auxiliary module with multiple ranked counts,
 Execution safety: research and strategy hold no secrets/order capability. Risk must approve before gateway acceptance. Paper and live are isolated. API keys stay user-managed, withdrawal permission prohibited, live off by default and separately authorized. Market/instrument/calendar/precision/fee/funding conventions live in adapters/contracts to support multiple venues and asset classes.
 
 This is an architecture target, not implemented functionality or authorization to start G1.
+
+## 2026-11-30 研究复核补充
+
+四结构需区分反转/延续语境和证据，不从最终突破回填。事件事实、事件解释和结构解释分层；Swing生命周期CANDIDATE/CONFIRMED/INVALIDATED/SUPERSEDED；事件生命周期CANDIDATE/PRELIMINARY/VALIDATED/INVALIDATED与解释确定性CLEAR/CONTESTED/UNRESOLVED独立。Spring/UTAD不是必经节点。
+
+本文件是架构目标，不代表算法实现。当前G1及后续模拟系统研发已获AQL-V2-AUTO-20261130-001正式完整版授权；用户仍保留最终验收及实盘/账户/费用等单独授权。

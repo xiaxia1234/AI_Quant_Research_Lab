@@ -3,9 +3,9 @@
 Research-first quantitative market analysis platform. This is the clean V2 workspace; legacy `automated_trading` remains a separate preserved evidence source.
 
 ## Status
-- V2-M0: migration governance and independent repository setup.
-- G1: not authorized / not started.
-- No market-data, Wyckoff, Elliott-wave, strategy, backtest, risk, paper-trading, or live-execution business logic is implemented in this scaffold.
+- V2-M0: evidence review and open-item registration complete; final user acceptance pending.
+- G1 and subsequent paper-system development authorized by AQL-V2-AUTO-20261130-001; offline data/core implementation is in progress.
+- No validated Wyckoff/Elliott algorithms, strategy edge, backtest or real-time paper system is delivered yet. See docs/operations/checkpoint/CURRENT_STATUS.md for tested capabilities and limitations.
 - No profitability is promised.
 
 ## Target architecture
